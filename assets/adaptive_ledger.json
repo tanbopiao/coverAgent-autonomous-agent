@@ -1,0 +1,18 @@
+[
+  {
+    "seq": 1,
+    "memory_used": false,
+    "score": 0.667,
+    "root_hash": "46a13fa7db94fbd0352a00710c21ed6a24c23dc0975762607e6883f673ffa4ac",
+    "prev_root": "901131d838b17aac0f7885b81e03cbdc9f5157a00343d30ab22083685ed1416a",
+    "ts": "2026-10-31T19:00:35.012490+08:00"
+  },
+  {
+    "seq": 2,
+    "memory_used": true,
+    "score": 1.0,
+    "root_hash": "66e76ebf110373419416bb8e250e62a0e5e66347cd24aebaeade74d308eec359",
+    "prev_root": "46a13fa7db94fbd0352a00710c21ed6a24c23dc0975762607e6883f673ffa4ac",
+    "ts": "2026-10-31T19:00:35.043416+08:00"
+  }
+]

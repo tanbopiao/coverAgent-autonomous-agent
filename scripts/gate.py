@@ -107,18 +107,28 @@ def gate_doctor() -> bool:
         ledger = load_ledger()
         broken = sum(1 for i in range(1, len(ledger))
                      if ledger[i]["prev_root"] != ledger[i - 1]["root_hash"])
+        # 自适应演进账本链条校验
+        adaptive_path = ROOT / "assets" / "adaptive_ledger.json"
+        abroken, alen = 0, 0
+        if adaptive_path.exists():
+            aled = json.loads(adaptive_path.read_text("utf-8"))
+            if isinstance(aled, dict):
+                aled = aled.get("data", [])
+            alen = len(aled)
+            abroken = sum(1 for i in range(1, len(aled))
+                          if aled[i]["prev_root"] != aled[i - 1]["root_hash"])
         # 端点可达性（离线降级不判 FAIL）
         endpoint_note = "跳过（离线）"
         try:
             req = urllib.request.Request(PUBLIC_ENDPOINT, headers={"User-Agent": "coverAgent-ci/1.0"})
             with urllib.request.urlopen(req, timeout=8) as resp:
                 st = json.loads(resp.read().decode("utf-8"))
-                endpoint_note = f"云端 {st.get('status')} truth_count={st.get('truth_count')}"
+                endpoint_note = f"云端 {st.get('status')}"
         except Exception:
             pass
-        ok = broken == 0
+        ok = broken == 0 and abroken == 0
         check("4. doctor 体检", ok,
-              f"链条断裂={broken}; 账本={len(ledger)}条; {endpoint_note}")
+              f"闭环账本={len(ledger)}条(断裂{broken}); 自适应账本={alen}条(断裂{abroken}); {endpoint_note}")
         return ok
     except Exception as e:
         check("4. doctor 体检", False, str(e))

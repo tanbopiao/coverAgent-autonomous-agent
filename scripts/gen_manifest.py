@@ -8,8 +8,14 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "__pycache__", ".github", "outputs"}
+SKIP_DIRS = {".git", "__pycache__", ".github", ".gitcode", "outputs"}
 SKIP_FILES = {"MANIFEST.sha256"}
+# 运行时会变化的资产，不纳入 sha256 基准
+SKIP_RUNTIME = {
+    "assets/ledger.json",
+    "assets/adaptive_ledger.json",
+    "assets/agent_memory.json",
+}
 
 
 def sha256_file(p: Path) -> str:
@@ -23,7 +29,7 @@ for p in sorted(ROOT.rglob("*")):
     rel = p.relative_to(ROOT)
     if any(part in SKIP_DIRS for part in rel.parts):
         continue
-    if p.name in SKIP_FILES or rel.as_posix() == "assets/ledger.json":
+    if p.name in SKIP_FILES or rel.as_posix() in SKIP_RUNTIME:
         continue
     lines.append(f"{sha256_file(p)}  {rel.as_posix()}")
 

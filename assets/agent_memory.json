@@ -1,0 +1,20 @@
+{
+  "experiences": [
+    {
+      "task_type": "literature_review",
+      "round": 1,
+      "score": 0.667,
+      "lessons": [
+        {
+          "guard": "source_credibility_grading",
+          "text": "引用核验前必须先做来源可信度分级"
+        },
+        {
+          "guard": "schema_selfcheck",
+          "text": "综述生成后需独立规范自检"
+        }
+      ],
+      "ts": "2026-10-31T19:00:35.020951+08:00"
+    }
+  ]
+}
