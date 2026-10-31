@@ -89,6 +89,13 @@ guochuang-2026-coverAgent/
     └── ledger.json                ← sha256 锁档账本（运行后生成）
 ```
 
+## 在线入口
+
+| 平台 | 链接 | 说明 |
+| ---- | ---- | ---- |
+| 魔搭数据湖（作品数据集） | https://modelscope.cn/datasets/zongyuanroot/coverAgent-autonomous-agent | 公开可访问，含全部物料 |
+| AtomGit（代码仓库） | https://atomgit.com/zongyuangen/coverAgent | 开源仓库，含 CI 门禁 |
+
 ## 在线佐证
 
 - 真值端点：`https://huodouai.com/api/status`（ONLINE，heartbeat 实时）
