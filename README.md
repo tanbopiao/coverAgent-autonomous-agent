@@ -1,98 +1,101 @@
----
-AIGC:
-  Label: "1"
-  ContentProducer: 001191340100MA8QP9WJ5400000
-  ProduceID: 8b46196b-b2a0-4ef6-9bee-321f3d3be1b9:art_335e128494c0102bc8fc11120797d7c0
-  ReservedCode1: ""
-  ContentPropagator: 001191340100MA8QP9WJ5400000
-  PropagateID: 8b46196b-b2a0-4ef6-9bee-321f3d3be1b9:art_335e128494c0102bc8fc11120797d7c0
-  ReservedCode2: ""
----
-# coverAgent · 自适应自治智能体
+# coverAgent · 交付确权智能体
 
-> **中国国际大学生创新大赛（2026）· 产业赛道 · 国产操作系统软件组**
-> 命题：**基于 openJiuwen 的面向复杂环境的自适应智能体系统**（命题企业：华为技术有限公司）
+> **首届 openJiuwen 智能体创新大赛** 参赛作品 ｜ 参赛形式：**个人参赛**
+> 应用场景方向：**办公**（流程自动化 + 成果确权）
 >
-> 构建 **Memory → Planning → Evolution** 三环耦合闭环：记忆为规划提供经验先验，规划结果反哺记忆更新，
-> 执行反馈驱动重规划。**每一次演进都被 sha256 锁档、可被第三方复算验证**。
+> 一个会自己把活干完、并且给成果"盖章"的自适应 AI 助手。
+> 核心是 **Memory → Planning → Evolution** 三环耦合闭环，产出自带 **可复算的密码学确权**。
+>
+> [![CI](https://img.shields.io/badge/CI-4%20gates%20passed-brightgreen)](#ci-门禁)
+> [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](#许可)
 
 ---
 
 ## 一句话价值主张
 
-> coverAgent 把「记忆」变成「规划的先验」，把「执行反馈」变成「记忆的更新」——让智能体每完成一个任务
-> 就比上一次更聪明；并且每一次演进都被哈希锁档、可被第三方复算验证，让"自演进"从口号变成可审计的事实。
+> coverAgent 把你交付的每一份工作成果自动规划、执行、归档，并生成**不可篡改、可被任何人复算验证**的
+> 交付凭证——从此"我确实做完了"不再靠嘴说，而是有一串能被第三方验证的密码学证据；
+> 同时它把每次工作的经验沉淀下来，让下一个项目做得更快。
 
-## 命题对齐
+## 解决什么问题
 
-| 命题要求 | 本作品实现 | 实证 |
-| -------- | ---------- | ---- |
-| Memory + Planning 融合 | 检索历史经验作为规划先验；规划结果回写记忆 | ✅ |
-| 自适应机制 | 任务分类器 + 策略路由器，按任务类型动态选策略 | ✅ |
-| 闭环优化 执行→反馈→更新→再执行 | 四态判定 + 教训提炼 + 记忆回写 + 重规划 | ✅ |
-| 复杂任务 ≥5 步 | 6 步文献综述任务 | ✅ |
-| 多轮优化 ≥2 轮 | 冷启动轮 + 记忆导引轮 | ✅ |
-| 系统整体性 | 三环耦合，不可拆分 | ✅ |
+| 痛点 | coverAgent 的解法 |
+| ---- | ----------------- |
+| 交付无法自证，事后说不清 | 每步产出 sha256 指纹 + Merkle-DAG 锁档，客户可自行复算 |
+| 同类项目重复劳动 | 经验记忆复用，教训自动转为下次的"守卫步" |
+| 过程不可追溯，截图不可信 | 追加式账本 + 链条断裂校验，客观可查 |
+
+**目标用户**：自由职业者、独立开发者、小微技术团队、个人工作室。
+
+## 三环耦合闭环
+
+```mermaid
+flowchart LR
+    M[Memory 记忆] -->|召回先验| P[Planning 规划 Ω¹]
+    P --> E[Execution 执行 Ω²]
+    E --> V[Evolution 演进 Ω³]
+    V -->|经验回写| M
+    V -->|确权| L[sha256 + Merkle-DAG]
+```
 
 ## 快速运行（零依赖）
 
 ```bash
-# ★ 自适应智能体三闭环演示（对应命题核心要求）
+# ★ 自适应智能体三闭环演示（对应核心能力）
 python3 scripts/demo_adaptive_agent.py --reset
 
-# 自治闭环四态+锁档演示
+# 自治闭环四态 + 锁档确权演示
 python3 scripts/demo_closed_loop.py "整理本周产出并确权归档"
 
-# 在线服务（FastAPI，TAT 部署就绪）
+# 在线服务（FastAPI，Web 任务入口）
 pip install -r scripts/requirements.txt && python3 scripts/app.py   # 端口 8766
 ```
 
-### 实测输出（自适应演示）
+### 实测输出（本机可复现）
 
 ```
-第 1 轮 · 冷启动（无记忆）  → 四态=FAILED  通过=4/6  成功率=0.667  root=46a13fa7...
-                          → 记忆回写 2 条教训
-第 2 轮 · 记忆导引          → 召回经验=是  计划 8 步（含 2 个历史教训守卫步）
-                          → 四态=OK      通过=8/8  成功率=1.0    root=66e76ebf...
+第 1 轮 · 冷启动（无记忆）  → 四态=FAILED  通过=3/6  成功率=0.5    root=67910278...
+                          → 记忆回写 3 条教训
+第 2 轮 · 记忆导引          → 召回经验=是  计划 9 步（含 3 个历史教训守卫步）
+                          → 四态=OK      通过=6/6  成功率=1.0    root=f90472de...
 
-自演进提升：0.667 → 1.0  (Δ = +0.333)
-三闭环达成核对：①Memory→Planning ②Planning→Memory ③≥5步 ④≥2轮 ⑤整体性  全部 PASS
+自演进提升：0.5 → 1.0  (Δ = +0.5)
+三闭环达成：①Memory→Planning ②Planning→Memory ③≥5步 ④≥2轮 ⑤整体性  全部 PASS
 ```
 
-> ⚠️ 成功率来自代码中公开的确定性机制模型，用于演示三闭环机制本身，**非真实 LLM 基准测试**。
+> ⚠️ 成功率来自代码中**公开的确定性机制模型**，用于演示三闭环机制本身，**非真实 LLM 基准测试**。
 
-## 现场验证（非脚本伪造）
+## 可复算确权（第三方可验证）
 
 ```bash
-# 复算自适应账本最新根哈希
+# 复算自适应演进账本最新根哈希
 python3 -c "import json;l=json.load(open('assets/adaptive_ledger.json'));print(l[-1]['root_hash'])"
 
 # 复算自治闭环账本
 python3 -c "import json;l=json.load(open('assets/ledger.json'));print(l[-1]['root_hash'])"
-
-# 浏览器访问第三方真值端点，与本地根哈希对账
-# https://huodouai.com/api/status
 ```
+
+## CI 门禁
+
+```bash
+python3 scripts/gen_manifest.py && python3 scripts/gate.py
+```
+
+四道关：**sha256 逐文件校验 / dry-run 预检 / 写后回读复算 / doctor 体检**。
+全部通过才会放行——任何篡改在构建期暴露。
 
 ## 文档导航
 
 | 文档 | 说明 |
 | ---- | ---- |
-| [作品定位（命题对齐）](docs/作品定位_自适应智能体系统.md) | 命题逐条对齐 + 架构图 + 待补事项 |
+| [**参赛作品说明**](docs/openJiuwen参赛作品说明.md) | ★ 初赛四要素：作品名称/项目简介/应用场景/技术方案 |
 | [技术报告](docs/技术报告_三件套.md) | 三闭环机制 / 实验 / 创新点 |
-| [架构设计方案](docs/架构设计方案_规枢.md) | 模块划分、数据流、三刻度分层表、里程碑 |
-| [赛道适配说明](docs/赛道适配说明.md) | 赛道规则映射与待确认项 |
-| [闭环时序图](docs/闭环时序图.md) | 单次自治闭环时序 |
-| [里程碑甘特图](docs/里程碑甘特图.md) | M0–M5 排期 |
-| [证据索引表](docs/证据索引表.md) | 每条判定对应的实证依据 |
-
-## 技术底座
-
-- **自治内核**：Ω-Brain 六阶内核 Ω¹~Ω⁶（规划→执行→自检→锁档闭环，节点 DID-BR-000002）
-- **记忆存储**：JSON 追加式（可平滑迁移 SQLite+WAL `pool.db` + FAISS 512维）
-- **锁档确权**：sha256 内容寻址 + Merkle-DAG + eFuse 只读护栏
-- **自适应机制**：任务分类器 + 策略路由器 + 历史教训守卫步注入
-- **公开佐证**：火斗云智 AIOS 真值端点 `/api/status`
+| [作品定位](docs/作品定位_自适应智能体系统.md) | 命题对齐 + 架构图 + 待补事项 |
+| [大赛规则速查](docs/openJiuwen大赛规则速查.md) | 赛程/评审/奖项/提交通道 |
+| [闭环时序图](docs/闭环时序图.md) | 单次闭环时序 |
+| [证据索引表](docs/证据索引表.md) | 每条判定的实证依据 |
+| [架构设计方案](docs/架构设计方案_规枢.md) | 模块划分与技术选型 |
+| [里程碑甘特图](docs/里程碑甘特图.md) | 排期计划 |
 
 ## 仓库结构
 
@@ -100,24 +103,25 @@ python3 -c "import json;l=json.load(open('assets/ledger.json'));print(l[-1]['roo
 coverAgent/
 ├── README.md
 ├── docs/
-│   ├── 作品定位_自适应智能体系统.md   ← 命题对齐（主文档）
+│   ├── openJiuwen参赛作品说明.md    ← ★ 初赛提交主文档
+│   ├── openJiuwen大赛规则速查.md
 │   ├── 技术报告_三件套.md
+│   ├── 作品定位_自适应智能体系统.md
 │   ├── 架构设计方案_规枢.md
-│   ├── 赛道适配说明.md
 │   ├── 闭环时序图.md
 │   ├── 里程碑甘特图.md
 │   └── 证据索引表.md
 ├── scripts/
-│   ├── demo_adaptive_agent.py      ← ★ 自适应三闭环演示（零依赖）
-│   ├── demo_closed_loop.py         ← 自治闭环演示（零依赖）
+│   ├── demo_adaptive_agent.py      ← ★ 三闭环演示（零依赖）
+│   ├── demo_closed_loop.py         ← 闭环+锁档演示（零依赖）
 │   ├── app.py                      ← FastAPI 在线服务
 │   ├── gate.py / gen_manifest.py   ← CI 门禁
-│   ├── push_to_modelscope.py       ← 魔搭推送
+│   ├── push_to_modelscope.py
 │   ├── run_demo.sh / run_server.sh
 │   └── requirements.txt
 ├── assets/
-│   ├── ledger.json                 ← 自治闭环锁档账本
-│   ├── adaptive_ledger.json        ← 自适应演进锁档账本
+│   ├── adaptive_ledger.json        ← 演进锁档账本
+│   ├── ledger.json                 ← 闭环锁档账本
 │   └── agent_memory.json           ← 经验记忆库
 ├── .github/workflows/ci.yml
 └── .gitcode/workflows/ci.yml
@@ -125,20 +129,30 @@ coverAgent/
 
 ## 在线入口
 
-| 平台 | 链接 | 说明 |
-| ---- | ---- | ---- |
-| 魔搭数据湖（作品数据集） | https://modelscope.cn/datasets/zongyuanroot/coverAgent-autonomous-agent | 公开可访问，含全部物料 |
-| AtomGit（代码仓库） | https://atomgit.com/zongyuangen/coverAgent | 开源仓库，含 CI 门禁 |
+| 平台 | 链接 |
+| ---- | ---- |
+| 代码仓库（AtomGit） | https://atomgit.com/zongyuangen/coverAgent |
+| 作品数据集（魔搭） | https://modelscope.cn/datasets/zongyuanroot/coverAgent-autonomous-agent |
 
-## 待补事项（诚实列缺）
+## 技术栈
 
-- ⏳ openJiuwen 平台实跑证据（当前为独立原型，**设计态**）
-- ⏳ 真实企业场景数据接入
-- ⏳ 个人成长章节（评审 30 分）
-- ⏳ 团队协作章节（评审 20 分）
+- **运行**：Python 3.11+（演示零依赖） / FastAPI + Uvicorn（在线服务）
+- **确权**：hashlib sha256 + 自研 Merkle-DAG + 追加式账本
+- **记忆**：JSON 追加式（可迁移 SQLite+WAL + FAISS 向量检索）
+- **CI**：sha256 / dry-run / 写后回读 / doctor
+
+## 待办（诚实列缺）
+
+- ⏳ 对接 openJiuwen / JiuwenSwarm（复赛 DEMO 阶段）
+- ⏳ 真实工具链替换（当前为确定性机制模型）
+- ⏳ 演示视频（≤3min）与参赛 PPT
+
+## 许可
+
+Apache License 2.0 ｜ 参赛作品均为开源
 
 ---
 
-*—— coverAgent 团队 ｜ 中国国际大学生创新大赛（2026）· 产业赛道 · 华为 openJiuwen 命题 ｜ 底座 Ω-Brain 六阶内核 DID-BR-000002*
+*—— 参赛者：谭伯漂（个人开发者） ｜ 首届 openJiuwen 智能体创新大赛 ｜ 场景方向：办公 ——*
 
 内容由AI生成

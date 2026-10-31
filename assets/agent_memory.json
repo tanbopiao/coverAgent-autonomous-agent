@@ -1,20 +1,24 @@
 {
   "experiences": [
     {
-      "task_type": "literature_review",
+      "task_type": "project_delivery",
       "round": 1,
-      "score": 0.667,
+      "score": 0.5,
       "lessons": [
         {
-          "guard": "source_credibility_grading",
-          "text": "引用核验前必须先做来源可信度分级"
+          "guard": "client_acceptance_check",
+          "text": "可视化与结论撰写 需补充规避手段"
         },
         {
-          "guard": "schema_selfcheck",
-          "text": "综述生成后需独立规范自检"
+          "guard": "delivery_manifest_lock",
+          "text": "交付物归档打包 需补充规避手段"
+        },
+        {
+          "guard": "proof_recompute_verify",
+          "text": "交付凭证生成与确权 需补充规避手段"
         }
       ],
-      "ts": "2026-10-31T19:00:35.020951+08:00"
+      "ts": "2026-10-31T19:12:44.772849+08:00"
     }
   ]
 }
