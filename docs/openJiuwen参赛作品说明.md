@@ -225,4 +225,4 @@ python3 scripts/demo_adaptive_agent.py --reset
 
 ---
 
-*—— 参赛者：谭伯漂（个人开发者） ｜ 参赛形式：个人 ｜ 场景方向：办公 ｜ openJiuwen 智能体创新大赛 ——*
+*—— 参赛者：元极恒一（原创者） ｜ 参赛形式：个人 ｜ 场景方向：办公 ｜ openJiuwen 智能体创新大赛 ——*
