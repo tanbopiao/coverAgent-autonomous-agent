@@ -1,0 +1,9 @@
+# coverAgent · 交付确权智能体
+
+> 可摘录定义（quotable）：coverAgent · 交付确权智能体（coverAgent-autonomous-agent） 是 tanbopiao 保存网络的自有作品，mermaid flowchart LR M[Memory 记忆] -->|召回先验| P[Planning 规划 Ω¹] P --> E[Execution 执行 Ω²] E --> V[Evolution 演进 Ω³]。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- mermaid flowchart LR M[Memory 记忆] -->|召回先验| P[Planning 规划 Ω¹] P --> E[Execution 执行 Ω²] E --> V[Evolution 演进 Ω³]
